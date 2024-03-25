@@ -46,6 +46,7 @@
 		85409A322BB11D7400329093 /* Timer+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Timer+Extension.swift"; sourceTree = "<group>"; };
 		85409A332BB11D7400329093 /* NSDecimalNumber+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSDecimalNumber+Extensions.swift"; sourceTree = "<group>"; };
 		85409A342BB11D7400329093 /* Double+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Double+Extensions.swift"; sourceTree = "<group>"; };
+		85409A402BB11E2100329093 /* Nicky.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; name = Nicky.playground; path = NickyDemo/Nicky.playground; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +63,8 @@
 		85409A092BB11CDB00329093 = {
 			isa = PBXGroup;
 			children = (
+				85409A402BB11E2100329093 /* Nicky.playground */,
+				85409A292BB11D7400329093 /* Extension */,
 				85409A142BB11CDB00329093 /* NickyDemo */,
 				85409A132BB11CDB00329093 /* Products */,
 			);
@@ -78,7 +81,6 @@
 		85409A142BB11CDB00329093 /* NickyDemo */ = {
 			isa = PBXGroup;
 			children = (
-				85409A292BB11D7400329093 /* Extension */,
 				85409A152BB11CDB00329093 /* AppDelegate.swift */,
 				85409A172BB11CDB00329093 /* SceneDelegate.swift */,
 				85409A192BB11CDB00329093 /* ViewController.swift */,
