@@ -85,10 +85,15 @@ class ViewController: BaseViewController, MGParticleAble {
 //        self.view.addSubview(label)
         
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.add, target: self, action: #selector(self.rightClick))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.search, target: self, action: #selector(self.leftClick))
     }
 
     deinit {
         print("\(self) deinit")
+    }
+    
+    @objc func leftClick() {
+        self.show(EPStockViewController(), sender: nil)
     }
     
     @objc func addClick() {
@@ -122,8 +127,11 @@ class ViewController: BaseViewController, MGParticleAble {
     
     @objc func rightClick() {
         let str = self.hh
-        Thread.sleep(forTimeInterval: 1)
+//        Thread.sleep(forTimeInterval: 1)
         print(str)
+        
+        self.show(PortfolioViewController1(), sender: nil)
+//        self.show(PortfolioViewController1(), sender: nil)
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {

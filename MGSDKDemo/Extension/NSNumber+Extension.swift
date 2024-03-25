@@ -12,6 +12,45 @@ fileprivate extension NumberFormatter {
     static let `default`: NumberFormatter = NumberFormatter()
 }
 
+enum NumberFormatOption {
+    case showPlusSign
+    case showMinusSign
+    case showPercent
+}
+
+extension NSNumber {
+    func toStringWithOptions(options: Set<NumberFormatOption>, decimalPlace: Int?, market: EPMarket, roundMode: NumberFormatter.RoundingMode = .halfUp) -> String? {
+        let formatter = NumberFormatter()
+        formatter.roundingMode = roundMode
+        formatter.nilSymbol = ""
+        formatter.notANumberSymbol = ""
+        formatter.locale = Locale(identifier: "en") // market.formatterLocale
+
+        if let dp = decimalPlace {
+            formatter.minimumFractionDigits = dp
+            formatter.maximumFractionDigits = dp
+        }
+
+        if options.contains(.showPercent) {
+            formatter.numberStyle = .percent
+            formatter.multiplier = 1
+        } else {
+            formatter.numberStyle = .decimal
+        }
+
+        if doubleValue > 0, options.contains(.showPlusSign) {
+            formatter.positivePrefix = formatter.plusSign
+        }
+
+        if doubleValue < 0, options.contains(.showMinusSign) {
+            formatter.negativePrefix = formatter.minusSign
+        }
+
+        return formatter.string(from: self)
+    }
+}
+
+
 // MARK: - NSNumber+CHFNumber migrate ChiefX
 public extension NSNumber {
     func getFormattedString(Digits: Int = 2, showSign: Bool = false) -> String {

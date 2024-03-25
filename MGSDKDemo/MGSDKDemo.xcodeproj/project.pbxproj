@@ -38,7 +38,6 @@
 		043031EB282283DD00704776 /* Logger+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043031E8282283DD00704776 /* Logger+Extension.swift */; };
 		043031F02822853A00704776 /* UIDevice+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043031ED2822853A00704776 /* UIDevice+Extension.swift */; };
 		043031F12822853A00704776 /* Color+Extesion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043031EE2822853A00704776 /* Color+Extesion.swift */; };
-		043031F22822853A00704776 /* UINavigationController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043031EF2822853A00704776 /* UINavigationController+Extension.swift */; };
 		043031F42822877200704776 /* MGConvertTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043031F32822877200704776 /* MGConvertTools.swift */; };
 		0492FC36280E564100FF8A41 /* MGMonitorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0492FC35280E564100FF8A41 /* MGMonitorManager.swift */; };
 		0492FC37280E564600FF8A41 /* MGMonitorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0492FC35280E564100FF8A41 /* MGMonitorManager.swift */; };
@@ -100,6 +99,28 @@
 		85409A562BB1208A00329093 /* NSDecimalNumber+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A4B2BB1208A00329093 /* NSDecimalNumber+Extensions.swift */; };
 		85409A572BB1208A00329093 /* Double+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A4C2BB1208A00329093 /* Double+Extensions.swift */; };
 		85409A5C2BB1210A00329093 /* NickyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A5B2BB1210A00329093 /* NickyViewController.swift */; };
+		85409A792BB125FC00329093 /* StockHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A5E2BB125FC00329093 /* StockHeader.swift */; };
+		85409A7A2BB125FC00329093 /* EPStcokInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A5F2BB125FC00329093 /* EPStcokInfo.swift */; };
+		85409A7B2BB125FC00329093 /* EPMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A602BB125FC00329093 /* EPMainView.swift */; };
+		85409A7C2BB125FC00329093 /* EPStockCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A612BB125FC00329093 /* EPStockCell.swift */; };
+		85409A7D2BB125FC00329093 /* EPStockViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A622BB125FC00329093 /* EPStockViewController.swift */; };
+		85409A7E2BB125FC00329093 /* MGGridViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A642BB125FC00329093 /* MGGridViewController.swift */; };
+		85409A7F2BB125FC00329093 /* UICollectionGridViewLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A652BB125FC00329093 /* UICollectionGridViewLayout.swift */; };
+		85409A802BB125FD00329093 /* UICollectionGridViewCellCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A662BB125FC00329093 /* UICollectionGridViewCellCollectionViewCell.swift */; };
+		85409A812BB125FD00329093 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 85409A672BB125FC00329093 /* FontAwesome.ttf */; };
+		85409A822BB125FD00329093 /* FAIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A682BB125FC00329093 /* FAIcon.swift */; };
+		85409A832BB125FD00329093 /* UICollectionGridViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A692BB125FC00329093 /* UICollectionGridViewController.swift */; };
+		85409A842BB125FD00329093 /* UIVIew+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A6C2BB125FC00329093 /* UIVIew+Extension.swift */; };
+		85409A852BB125FD00329093 /* UIImage+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A6D2BB125FC00329093 /* UIImage+Extensions.swift */; };
+		85409A862BB125FD00329093 /* Double+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A6E2BB125FC00329093 /* Double+Extension.swift */; };
+		85409A882BB125FD00329093 /* PortfolioRatioBarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A712BB125FC00329093 /* PortfolioRatioBarChart.swift */; };
+		85409A892BB125FD00329093 /* EPMarket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A722BB125FC00329093 /* EPMarket.swift */; };
+		85409A8A2BB125FD00329093 /* ProtfolioSectorAssetInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A732BB125FC00329093 /* ProtfolioSectorAssetInfo.swift */; };
+		85409A8B2BB125FD00329093 /* EPTotalInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A742BB125FC00329093 /* EPTotalInformation.swift */; };
+		85409A8C2BB125FD00329093 /* PortfolioAssetInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A752BB125FC00329093 /* PortfolioAssetInfoView.swift */; };
+		85409A8D2BB125FD00329093 /* ProtfolioMarketAssetInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A762BB125FC00329093 /* ProtfolioMarketAssetInfo.swift */; };
+		85409A8E2BB125FD00329093 /* PortfolioRatioBarChartConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A772BB125FC00329093 /* PortfolioRatioBarChartConstants.swift */; };
+		85409A8F2BB125FD00329093 /* PortfolioViewController1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A782BB125FC00329093 /* PortfolioViewController1.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -178,7 +199,6 @@
 		043031E8282283DD00704776 /* Logger+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Logger+Extension.swift"; sourceTree = "<group>"; };
 		043031ED2822853A00704776 /* UIDevice+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIDevice+Extension.swift"; sourceTree = "<group>"; };
 		043031EE2822853A00704776 /* Color+Extesion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Color+Extesion.swift"; sourceTree = "<group>"; };
-		043031EF2822853A00704776 /* UINavigationController+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UINavigationController+Extension.swift"; sourceTree = "<group>"; };
 		043031F32822877200704776 /* MGConvertTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGConvertTools.swift; sourceTree = "<group>"; };
 		047FF5DA264D05A400AD5E4A /* StockTrade.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = StockTrade.xcframework; path = "../../../stocktrade-ios-lib/build/StockTrade.xcframework"; sourceTree = "<group>"; };
 		047FF5E2264D07E600AD5E4A /* MobileNetworkClient.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MobileNetworkClient.xcframework; path = "../../../stocktrade-ios-lib/dependencies/Debug/MobileNetworkClient.xcframework"; sourceTree = "<group>"; };
@@ -252,6 +272,28 @@
 		85409A4C2BB1208A00329093 /* Double+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Double+Extensions.swift"; sourceTree = "<group>"; };
 		85409A582BB120C700329093 /* Nicky.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; path = Nicky.playground; sourceTree = "<group>"; };
 		85409A5B2BB1210A00329093 /* NickyViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NickyViewController.swift; sourceTree = "<group>"; };
+		85409A5E2BB125FC00329093 /* StockHeader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StockHeader.swift; sourceTree = "<group>"; };
+		85409A5F2BB125FC00329093 /* EPStcokInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPStcokInfo.swift; sourceTree = "<group>"; };
+		85409A602BB125FC00329093 /* EPMainView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPMainView.swift; sourceTree = "<group>"; };
+		85409A612BB125FC00329093 /* EPStockCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPStockCell.swift; sourceTree = "<group>"; };
+		85409A622BB125FC00329093 /* EPStockViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPStockViewController.swift; sourceTree = "<group>"; };
+		85409A642BB125FC00329093 /* MGGridViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MGGridViewController.swift; sourceTree = "<group>"; };
+		85409A652BB125FC00329093 /* UICollectionGridViewLayout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UICollectionGridViewLayout.swift; sourceTree = "<group>"; };
+		85409A662BB125FC00329093 /* UICollectionGridViewCellCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UICollectionGridViewCellCollectionViewCell.swift; sourceTree = "<group>"; };
+		85409A672BB125FC00329093 /* FontAwesome.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome.ttf; sourceTree = "<group>"; };
+		85409A682BB125FC00329093 /* FAIcon.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FAIcon.swift; sourceTree = "<group>"; };
+		85409A692BB125FC00329093 /* UICollectionGridViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UICollectionGridViewController.swift; sourceTree = "<group>"; };
+		85409A6C2BB125FC00329093 /* UIVIew+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIVIew+Extension.swift"; sourceTree = "<group>"; };
+		85409A6D2BB125FC00329093 /* UIImage+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIImage+Extensions.swift"; sourceTree = "<group>"; };
+		85409A6E2BB125FC00329093 /* Double+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Double+Extension.swift"; sourceTree = "<group>"; };
+		85409A712BB125FC00329093 /* PortfolioRatioBarChart.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortfolioRatioBarChart.swift; sourceTree = "<group>"; };
+		85409A722BB125FC00329093 /* EPMarket.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPMarket.swift; sourceTree = "<group>"; };
+		85409A732BB125FC00329093 /* ProtfolioSectorAssetInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProtfolioSectorAssetInfo.swift; sourceTree = "<group>"; };
+		85409A742BB125FC00329093 /* EPTotalInformation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EPTotalInformation.swift; sourceTree = "<group>"; };
+		85409A752BB125FC00329093 /* PortfolioAssetInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortfolioAssetInfoView.swift; sourceTree = "<group>"; };
+		85409A762BB125FC00329093 /* ProtfolioMarketAssetInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProtfolioMarketAssetInfo.swift; sourceTree = "<group>"; };
+		85409A772BB125FC00329093 /* PortfolioRatioBarChartConstants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortfolioRatioBarChartConstants.swift; sourceTree = "<group>"; };
+		85409A782BB125FC00329093 /* PortfolioViewController1.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortfolioViewController1.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -420,16 +462,6 @@
 			path = Extension;
 			sourceTree = "<group>";
 		};
-		043031EC2822853A00704776 /* Extension */ = {
-			isa = PBXGroup;
-			children = (
-				043031ED2822853A00704776 /* UIDevice+Extension.swift */,
-				043031EE2822853A00704776 /* Color+Extesion.swift */,
-				043031EF2822853A00704776 /* UINavigationController+Extension.swift */,
-			);
-			path = Extension;
-			sourceTree = "<group>";
-		};
 		047FF5D9264D05A400AD5E4A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -490,7 +522,6 @@
 		04C4D98825AC58EA0060E90B /* View */ = {
 			isa = PBXGroup;
 			children = (
-				04A491072823C0CB00D1E1EC /* Portfolio */,
 				04C4D98925AC59140060E90B /* MGTableViewCell.swift */,
 				04C4D98A25AC59140060E90B /* MGTableViewCell.xib */,
 				04C4D98D25AC59340060E90B /* MGRedView.swift */,
@@ -517,7 +548,6 @@
 		04D80F7925C00779003E8CB7 /* Protocol */ = {
 			isa = PBXGroup;
 			children = (
-				043031EC2822853A00704776 /* Extension */,
 				04D80F8025C007D8003E8CB7 /* Tools */,
 				04D80F8125C007DF003E8CB7 /* Protocol */,
 				04D80F7A25C00795003E8CB7 /* View */,
@@ -583,6 +613,10 @@
 		04FA656D2583681F00CEA908 /* MGSDKDemo */ = {
 			isa = PBXGroup;
 			children = (
+				85409A5D2BB125FC00329093 /* EPStock */,
+				85409A632BB125FC00329093 /* Grid */,
+				85409A6A2BB125FC00329093 /* New GroupSC人 */,
+				04A491072823C0CB00D1E1EC /* Portfolio */,
 				043031DB282282E000704776 /* MockClass */,
 				043031D8282282E000704776 /* MockData */,
 				04C4D99125AC62B30060E90B /* Controller */,
@@ -626,8 +660,69 @@
 				85409A4A2BB1208A00329093 /* Timer+Extension.swift */,
 				85409A4B2BB1208A00329093 /* NSDecimalNumber+Extensions.swift */,
 				85409A4C2BB1208A00329093 /* Double+Extensions.swift */,
+				043031EE2822853A00704776 /* Color+Extesion.swift */,
+				043031ED2822853A00704776 /* UIDevice+Extension.swift */,
 			);
 			path = Extension;
+			sourceTree = "<group>";
+		};
+		85409A5D2BB125FC00329093 /* EPStock */ = {
+			isa = PBXGroup;
+			children = (
+				85409A5E2BB125FC00329093 /* StockHeader.swift */,
+				85409A5F2BB125FC00329093 /* EPStcokInfo.swift */,
+				85409A602BB125FC00329093 /* EPMainView.swift */,
+				85409A612BB125FC00329093 /* EPStockCell.swift */,
+				85409A622BB125FC00329093 /* EPStockViewController.swift */,
+			);
+			path = EPStock;
+			sourceTree = "<group>";
+		};
+		85409A632BB125FC00329093 /* Grid */ = {
+			isa = PBXGroup;
+			children = (
+				85409A642BB125FC00329093 /* MGGridViewController.swift */,
+				85409A652BB125FC00329093 /* UICollectionGridViewLayout.swift */,
+				85409A662BB125FC00329093 /* UICollectionGridViewCellCollectionViewCell.swift */,
+				85409A672BB125FC00329093 /* FontAwesome.ttf */,
+				85409A682BB125FC00329093 /* FAIcon.swift */,
+				85409A692BB125FC00329093 /* UICollectionGridViewController.swift */,
+			);
+			path = Grid;
+			sourceTree = "<group>";
+		};
+		85409A6A2BB125FC00329093 /* New GroupSC人 */ = {
+			isa = PBXGroup;
+			children = (
+				85409A6B2BB125FC00329093 /* Extension */,
+				85409A702BB125FC00329093 /* PortfolioRatioBarChart */,
+				85409A782BB125FC00329093 /* PortfolioViewController1.swift */,
+			);
+			path = "New GroupSC人";
+			sourceTree = "<group>";
+		};
+		85409A6B2BB125FC00329093 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				85409A6C2BB125FC00329093 /* UIVIew+Extension.swift */,
+				85409A6D2BB125FC00329093 /* UIImage+Extensions.swift */,
+				85409A6E2BB125FC00329093 /* Double+Extension.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		85409A702BB125FC00329093 /* PortfolioRatioBarChart */ = {
+			isa = PBXGroup;
+			children = (
+				85409A712BB125FC00329093 /* PortfolioRatioBarChart.swift */,
+				85409A722BB125FC00329093 /* EPMarket.swift */,
+				85409A732BB125FC00329093 /* ProtfolioSectorAssetInfo.swift */,
+				85409A742BB125FC00329093 /* EPTotalInformation.swift */,
+				85409A752BB125FC00329093 /* PortfolioAssetInfoView.swift */,
+				85409A762BB125FC00329093 /* ProtfolioMarketAssetInfo.swift */,
+				85409A772BB125FC00329093 /* PortfolioRatioBarChartConstants.swift */,
+			);
+			path = PortfolioRatioBarChart;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -799,6 +894,7 @@
 				04FA657B2583682000CEA908 /* LaunchScreen.storyboard in Resources */,
 				043031E0282282E000704776 /* Buy.json in Resources */,
 				04C4D99025AC593E0060E90B /* MGRedView.xib in Resources */,
+				85409A812BB125FD00329093 /* FontAwesome.ttf in Resources */,
 				04FA65782583682000CEA908 /* Assets.xcassets in Resources */,
 				04FA65762583681F00CEA908 /* Main.storyboard in Resources */,
 				04C4D98C25AC59140060E90B /* MGTableViewCell.xib in Resources */,
@@ -869,26 +965,37 @@
 			files = (
 				85409A502BB1208A00329093 /* UIImage+Extension.swift in Sources */,
 				043031E9282283DD00704776 /* DragButtonView.swift in Sources */,
+				85409A7E2BB125FC00329093 /* MGGridViewController.swift in Sources */,
 				04A4910B2823C26600D1E1EC /* portfolio+Extension.swift in Sources */,
 				043031EB282283DD00704776 /* Logger+Extension.swift in Sources */,
+				85409A7F2BB125FC00329093 /* UICollectionGridViewLayout.swift in Sources */,
 				04E62C3525F759A600AF8EDC /* MGTextView.swift in Sources */,
 				85409A4D2BB1208A00329093 /* UIViewController+Extensions.swift in Sources */,
+				85409A842BB125FD00329093 /* UIVIew+Extension.swift in Sources */,
 				04E253CE260DE38700C83646 /* MGScrollLabelView.swift in Sources */,
 				04C4D98E25AC59340060E90B /* MGRedView.swift in Sources */,
+				85409A8F2BB125FD00329093 /* PortfolioViewController1.swift in Sources */,
 				04E253D3260DE8DD00C83646 /* MGLabelViewController.swift in Sources */,
+				85409A7B2BB125FC00329093 /* EPMainView.swift in Sources */,
 				04FA65732583681F00CEA908 /* ViewController.swift in Sources */,
+				85409A7C2BB125FC00329093 /* EPStockCell.swift in Sources */,
+				85409A822BB125FD00329093 /* FAIcon.swift in Sources */,
 				04FA656F2583681F00CEA908 /* AppDelegate.swift in Sources */,
+				85409A8B2BB125FD00329093 /* EPTotalInformation.swift in Sources */,
 				04A4910F2823C51A00D1E1EC /* CollectionView.swift in Sources */,
+				85409A8E2BB125FD00329093 /* PortfolioRatioBarChartConstants.swift in Sources */,
 				043031E2282282E100704776 /* AnalyticsSampleMoudle.swift in Sources */,
 				85409A532BB1208A00329093 /* UINavigationController+Extensions.swift in Sources */,
 				85409A4F2BB1208A00329093 /* UIView+Extension.swift in Sources */,
 				043031E3282282E100704776 /* ConfigSampleMoudle.swift in Sources */,
 				043031EA282283DD00704776 /* Logger.swift in Sources */,
+				85409A832BB125FD00329093 /* UICollectionGridViewController.swift in Sources */,
 				85409A5C2BB1210A00329093 /* NickyViewController.swift in Sources */,
 				04C4D99325AC62D20060E90B /* MGTabViewController.swift in Sources */,
 				04D80F8325C014A7003E8CB7 /* MGSquaresAnimationView.swift in Sources */,
 				85409A562BB1208A00329093 /* NSDecimalNumber+Extensions.swift in Sources */,
 				85409A572BB1208A00329093 /* Double+Extensions.swift in Sources */,
+				85409A7D2BB125FC00329093 /* EPStockViewController.swift in Sources */,
 				043031F42822877200704776 /* MGConvertTools.swift in Sources */,
 				0492FC37280E564600FF8A41 /* MGMonitorManager.swift in Sources */,
 				043031F12822853A00704776 /* Color+Extesion.swift in Sources */,
@@ -900,11 +1007,15 @@
 				04A491132823CA6800D1E1EC /* Holding.swift in Sources */,
 				04FA65712583681F00CEA908 /* SceneDelegate.swift in Sources */,
 				85409A552BB1208A00329093 /* Timer+Extension.swift in Sources */,
+				85409A7A2BB125FC00329093 /* EPStcokInfo.swift in Sources */,
 				85409A522BB1208A00329093 /* NSNumber+Extension.swift in Sources */,
 				04CD4B5E258B39E2001DB38C /* TWOViewController.swift in Sources */,
 				04A4910D2823C42500D1E1EC /* PortfolioViewController.swift in Sources */,
+				85409A8A2BB125FD00329093 /* ProtfolioSectorAssetInfo.swift in Sources */,
+				85409A892BB125FD00329093 /* EPMarket.swift in Sources */,
 				04C4D98B25AC59140060E90B /* MGTableViewCell.swift in Sources */,
 				043031F02822853A00704776 /* UIDevice+Extension.swift in Sources */,
+				85409A8C2BB125FD00329093 /* PortfolioAssetInfoView.swift in Sources */,
 				04E253CA260DE36400C83646 /* MGTextOneByOneLabel.swift in Sources */,
 				043031E1282282E000704776 /* TagsManagerTools.swift in Sources */,
 				04E62C3725F76C2B00AF8EDC /* MGLable.swift in Sources */,
@@ -912,8 +1023,13 @@
 				041980F125D3C9E0007762BD /* MGWebViewController.swift in Sources */,
 				04D80F7125BEA95D003E8CB7 /* MGCommonActivityIndicatorConfig.swift in Sources */,
 				04D66EC725C2691300A5FE2E /* SGGS.swift in Sources */,
-				043031F22822853A00704776 /* UINavigationController+Extension.swift in Sources */,
+				85409A802BB125FD00329093 /* UICollectionGridViewCellCollectionViewCell.swift in Sources */,
+				85409A792BB125FC00329093 /* StockHeader.swift in Sources */,
+				85409A8D2BB125FD00329093 /* ProtfolioMarketAssetInfo.swift in Sources */,
 				85409A542BB1208A00329093 /* String+Extension.swift in Sources */,
+				85409A852BB125FD00329093 /* UIImage+Extensions.swift in Sources */,
+				85409A882BB125FD00329093 /* PortfolioRatioBarChart.swift in Sources */,
+				85409A862BB125FD00329093 /* Double+Extension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -8,6 +8,24 @@
 import UIKit
 
 extension UINavigationController {
+    override open func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
+        super.present(viewControllerToPresent, animated: flag) {
+            Logger.sharedManager.showLogButton()
+            completion?()
+        }
+    }
+}
+
+extension BaseViewController {
+    override open func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
+        super.present(viewControllerToPresent, animated: flag) {
+            Logger.sharedManager.showLogButton()
+            completion?()
+        }
+    }
+}
+
+extension UINavigationController {
 
     public func pushViewController(viewController: UIViewController,
                                    animated: Bool,
