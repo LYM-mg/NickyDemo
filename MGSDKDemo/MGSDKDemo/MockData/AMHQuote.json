@@ -1,0 +1,42 @@
+{
+    "10": {
+        "customer_group": "{general | advance | premier | jade}",
+        "event_action": "button",
+        "event_category": "content",
+        "event_content": "sell",
+        "page_business_line": "RBWM",
+        "page_category": "stock trading",
+        "page_customer_group": "general",
+        "page_language": "{en_hk | zh_hk | zh_cn}",
+        "page_name": "mobile:stock trading:quote",
+        "page_security_level": "40",
+        "page_subcategory": "quote",
+        "page_type": "product",
+        "page_url": "/stock-trading/quote",
+        "product_category": "investments",
+        "raw_datalayer": "3252v6",
+        "screen_name": "mobile:stock trading:quote",
+        "site_section": "mobile",
+        "tealium_event": "link"
+    },
+    "11": {
+        "customer_group": "{general | advance | premier | jade}",
+        "event_action": "button",
+        "event_category": "content",
+        "event_content": "buy",
+        "page_business_line": "RBWM",
+        "page_category": "stock trading",
+        "page_customer_group": "general",
+        "page_language": "{en_hk | zh_hk | zh_cn}",
+        "page_name": "mobile:stock trading:quote",
+        "page_security_level": "40",
+        "page_subcategory": "quote",
+        "page_type": "product",
+        "page_url": "/stock-trading/quote",
+        "product_category": "investments",
+        "raw_datalayer": "3252v7",
+        "screen_name": "mobile:stock trading:quote",
+        "site_section": "mobile",
+        "tealium_event": "link"
+    }
+}

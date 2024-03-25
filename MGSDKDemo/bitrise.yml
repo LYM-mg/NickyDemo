@@ -1,0 +1,719 @@
+---
+format_version: 6
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: ios
+app:
+  envs:
+    - SLACK_WEBHOOK_URL: https://hooks.slack.com/services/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
+    - SLACK_TESTER_CHANNEL_WEBHOOK_URL: https://hooks.slack.com/services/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
+workflows:
+    _send-notifications:
+        steps:
+        - slack:
+            is_skippable: true
+            inputs:
+                - webhook_url: $SLACK_WEBHOOK_URL
+                - message: |-
+                    $USER_NAME ($USER_ID) just packaged a build to Nexus (upload in progress).
+                    Here's the release note:
+                    $RELEASE_NOTE_MESSAGE
+                - from_username: '|#$BITRISE_GIT_HASH|$BITRISE_TRIGGERED_WORKFLOW_TITLE|#$BITRISE_BUILD_NUMBER'
+    _send-pr-creation-notifications:
+        steps:
+        - slack:
+            is_skippable: true
+            inputs:
+                - webhook_url: $SLACK_WEBHOOK_URL
+                - message: |-
+                    $USER_NAME ($USER_ID) has created PR.
+                    Here's link:
+                    $PR_LINK
+                - from_username: '|#$BITRISE_GIT_HASH|$BITRISE_TRIGGERED_WORKFLOW_TITLE|#$BITRISE_BUILD_NUMBER'
+    _setupGitflow:
+        steps:
+        - script:
+            title: Setup git flow
+            inputs:
+                - content: git flow init
+    _removeGitTag:
+        steps:
+        - script:
+            title: Remove git tag
+            inputs:
+                - content: git tag -d $(git tag -l)
+    _removeAllLocalReleaseBranches:
+        steps:
+        - script:
+            title: Remove all local release branches
+            inputs:
+                - content: git branch | grep release/* | xargs git branch -d
+    _gitFetchAllAndGitPull:
+        steps:
+        - script:
+            title: Git fetch all and git pull all
+            inputs:
+                - content: |-
+                    git stash
+                    git prune
+                    git fetch --all && git pull --all
+                    git checkout develop
+                    git pull
+                    git checkout master
+                    git pull
+    _gitUpdateDevelopBranch:
+        steps:
+        - script:
+            title: Git update `develop` branch
+            inputs:
+                - content: git checkout develop && git pull origin develop
+    _grepLatestVersionNumber:
+        steps:
+        - script:
+            title: Grep latest version number
+            inputs:
+                - content: |-
+                    existingVersion=`cat ./ProjectConfigurations/Version.xcconfig | grep -Eio "(?:BUNDLE_VERSION_SHORT = )(.*)" | cut -d'=' -f2 | cut -d' ' -f2`
+                    envman add --key LATEST_VERSION_NUMBER --value $existingVersion
+    _getUserInputOnVersionCode:
+        steps:
+        - script:
+            title: Get user input on Release version, if it's already existed, workflow will fail
+            inputs:
+                - content: |-
+                    read -p "Release version (last version is $LATEST_VERSION_NUMBER): " versionVar
+
+                    if [ $(git tag -l "v$versionVar") ]; then
+                        printf "Failure! v$versionVar already exist!"
+                        exit 1
+                    fi
+
+                    if [ $(git tag -l "$versionVar")]; then
+                        printf "Failure! $versionVar already exist!"
+                        exit 1
+                    fi
+                    envman add --key RELEASE_VERSION_CODE --value $versionVar
+    _getUserInputPRVersionCode:
+        steps:
+        - script:
+            title: Get user input on Release version, if it's already existed, workflow will fail
+            inputs:
+                - content: |-
+                    read -p "Release version (last version is $LATEST_VERSION_NUMBER): " versionVar
+
+                    envman add --key RELEASE_VERSION_CODE --value $versionVar
+
+                    read -p "Raise MRM PR? (y/n): " isRaiseMRMVar
+
+                    if [ $isRaiseMRMVar == "y" ]; then
+                        read -p "MRM release GX version?: " mrmReleaseGXVersionVar
+                        envman add --key MRM_RELEASE_GX_VERSION --value $mrmReleaseGXVersionVar
+                        read -p "MRM ticket number?: " mrmTicketNumberVar
+                        envman add --key MRM_TICKET_NUMBER --value $mrmTicketNumberVar
+                    fi
+    _setupEnvSetting:
+        steps:
+        - script:
+            title: Env add userName & staff ID
+            inputs:
+                - content: |-
+                    myUserName=`git config user.name`
+                    envman add --key USER_NAME --value $myUserName
+                    myUserID=`adquery`
+                    envman add --key USER_ID --value $myUserID
+    uploadHotfixBranchToNexus:
+        before_run:
+        - _grepLatestVersionNumber
+        - _getUserInputOnVersionCode
+        - _setupEnvSetting
+        steps:
+        - script:
+            title: release hotfix version from current branch
+            is_skippable: true
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    CURRENT_BRANCH=$(git branch --show-current)
+                    printf "\nStep 2. Update version code in version.xcconfig, it's useful for further mobile-ci script\n"
+                    echo $'BUNDLE_VERSION_SHORT = '$RELEASE_VERSION_CODE$'\nBUNDLE_VERSION = '$RELEASE_VERSION_CODE > ProjectConfigurations/Version.xcconfig
+
+                    printf "\nStep 3. Commit & push the change of version code in release branch\n"
+                    git add .
+                    git commit -m "Bitrise - Bump up Release version to $RELEASE_VERSION_CODE"
+                    
+                    git pull --rebase origin $CURRENT_BRANCH
+                    git push -u origin $CURRENT_BRANCH
+
+                    printf "\nStep 4. Mobile-ci release script, this step requires staff password\n"
+                    pass=$GITHUB_API_PASS 
+                    if [ -n "$pass" ]; then
+                        $pss | mobile release begin $RELEASE_VERSION_CODE
+                    else
+                        mobile release begin $RELEASE_VERSION_CODE
+                    fi
+                    
+        after_run:
+        - _send-notifications
+    uploadNexus:
+        before_run:
+        - _setupGitflow
+        - _removeGitTag
+        - _removeAllLocalReleaseBranches
+        - _gitFetchAllAndGitPull
+        - _gitUpdateDevelopBranch
+        - _grepLatestVersionNumber
+        - _getUserInputOnVersionCode
+        - _setupEnvSetting
+        steps:
+        - script:
+            title: Git flow release
+            is_skippable: true
+            inputs:
+                - content: |-
+                    #!/bin/bash
+
+                    printf "\nStep 1. Git flow - Release\n"
+                    git flow release start $RELEASE_VERSION_CODE develop
+
+                    printf "\nStep 2. Update version code in version.xcconfig, it's useful for further mobile-ci script\n"
+                    echo $'BUNDLE_VERSION_SHORT = '$RELEASE_VERSION_CODE$'\nBUNDLE_VERSION = '$RELEASE_VERSION_CODE > ProjectConfigurations/Version.xcconfig
+
+                    printf "\nStep 3. Commit & push the change of version code in release branch\n"
+                    git add .
+                    git commit -m "Bitrise - Bump up Release version to $RELEASE_VERSION_CODE"
+                    git push -u origin release/$RELEASE_VERSION_CODE
+
+                    printf "\nStep 4. Mobile-ci release script, this step requires staff password\n"
+                    mobile release begin $RELEASE_VERSION_CODE
+
+                    printf "\nStep 5. Git flow - Finish release\n"
+                    git config gitflow.release.finish.notag true
+                    git flow release finish -n $RELEASE_VERSION_CODE -m "finish_release"
+
+                    printf "\nStep 6. Go back to develop\n"
+
+                    # pull and rebase origin/develop
+                    git checkout develop
+                    git fetch
+                    git rebase origin/develop
+                    git push --force-with-lease
+                    
+                    # pull and rebase origin/master
+                    git checkout master
+                    git fetch
+                    git rebase origin/master
+                    git push --force-with-lease
+                    
+                    printf "\nStep 7. Save release note in environment variable\n"
+                    gitLog=`git log --branches=develop --grep="Merge pull request #" --pretty=oneline v$LATEST_VERSION_NUMBER...v$RELEASE_VERSION_CODE | grep -Eio "(?:WXMA)(.*)"`
+                    if [ -z "$gitLog" ]; then 
+                        echo "no merged PR since last release"
+                        envman add --key RELEASE_NOTE_MESSAGE --value "no merged PR since last release"
+                    else
+                        refinedGitLog=`echo ${gitLog//[$'\t\n']/"\n"}`
+                        echo $refinedGitLog
+                        envman add --key RELEASE_NOTE_MESSAGE --value $refinedGitLog
+                    fi
+        after_run:
+        - _send-notifications
+    _getUserInputOnReleaseRegion:
+        steps:
+        - script:
+            title: Get user input on Release region
+            inputs:
+                - content: |-
+                    read -p "Release region ('HK' or 'SG'): " region
+                    if [ $region != 'HK' ] && [ $region != 'SG']; then
+                        printf "Failure! no valid region found!"
+                        exit 1
+                    fi
+                    envman add --key RELEASE_REGION --value $region
+    _getUserInputOnMobileXCertPassword:
+        steps:
+        - script:
+            title: Get user input on mobilex-certs-password
+            inputs:
+                - content: |-
+                    read -p "mobilex-certs-password: " certPassword
+                    if [ -z "$certPassword"]; then
+                        printf "Failure! no password found!"
+                        exit 1
+                    fi
+                    envman add --key CERT_PASSWORD --value $certPassword
+    _getUserInputOnReleaseNote:
+        steps:
+        - script:
+            title: Get user input on release note (visible in app center)
+            inputs:
+                - content: |-
+                    read -p "Release Note: " releaseNote
+                    envman add --key RELEASE_NOTE --value "$releaseNote"
+    getGitLog:
+        steps:
+        - script:
+            is_skippable: true
+            title: Get change log between last two tags
+            inputs:
+                - content: |-
+                    tags=`git describe --tags $(git rev-list --tags --max-count=2)`
+                    read -ra array <<< $tags
+                    BASE_TAG=$(cat PREVIOUS_TAG)
+                    current_tag="${array[0]}"
+                    last_tag="${array[1]}"
+                    CURRENT_BRANCH=`git rev-parse --abbrev-ref HEAD`
+
+                    if [ -n "$BASE_TAG" ] ; then 
+                        last_tag=$BASE_TAG
+                    fi
+
+                    if [ -z "$current_tag" ] || [ -z "$last_tag" ]; then 
+                        exit 404
+                    fi
+                    echo "last_tag: " $last_tag
+                    echo "current_tag: " $current_tag
+                    gitLog=`git log --branches=$CURRENT_BRANCH --grep="Merge pull request " --pretty=oneline $current_tag...$last_tag | xargs -n 1 | grep -Eio "(?:WXMA)(.*)"`
+                    refinedGitLog=`echo ${gitLog//[$'\t\n']/"\n"}`
+                    if [ -n "$refinedGitLog" ]; then
+                        echo "refinedGitLog : " $refinedGitLog
+                        envman add --key RELEASE_NOTE_MESSAGE --value "$refinedGitLog"
+                        envman add --key RELEASE_NOTE --value "$gitLog"
+                    fi
+    _checkIfParentDirectoryHasGlobeX:
+        steps:
+        - script:
+            title: Check if parent directory has GlobeX
+            inputs:
+                - content: |-
+                    if [ -d "../mobilebanking-global-ios" ] ; then
+                        echo "Found mobilebanking-global-ios in Parent directory!"
+                    else
+                        echo "Failure! Do not found mobilebanking-global-ios in Parent directory!"
+                        exit 1
+                    fi
+    genLocalBuild:
+        before_run:
+        - _checkIfParentDirectoryHasGlobeX
+        - _getUserInputOnReleaseRegion
+        - _getUserInputOnMobileXCertPassword
+        - _getUserInputOnReleaseNote
+        - _setupEnvSetting
+        steps:
+        - script:
+            is_skippable: true
+            title: Run "run-pipeline.py" in GlobeX folder to generate an ipa
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    if [ $RELEASE_REGION == "HK" ] ; then
+                    ./scripts/run-pipeline.py --mobilex-certs-password $CERT_PASSWORD --entities HK --skip-tests --flow Release
+                    elif [ $RELEASE_REGION == "SG" ] ; then
+                    ./scripts/run-pipeline.py --mobilex-certs-password $CERT_PASSWORD --entities SG --skip-tests --flow Develop
+                    fi
+        - script:
+            is_skippable: true
+            title: Upload the ipa just generated to Appcenter
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    if [ $RELEASE_REGION == "HK" ] ; then
+                    appcenter distribute release --app WxOrg/GlobeX-local-build --file ./b/HongKong/HK/pre-alpha-cert/HongKong-shielded.ipa -g Collaborators --release-notes "$RELEASE_NOTE"
+                    elif [ $RELEASE_REGION == "SG" ] ; then
+                    appcenter distribute release --app WxOrg/GlobeX-SG-local-build --file ./b/Singapore/SG/develop/Singapore-shielded.ipa -g Collaborators --release-notes "$RELEASE_NOTE"
+                    fi
+        - slack:
+            is_skippable: true
+            inputs:
+                - webhook_url: $SLACK_TESTER_CHANNEL_WEBHOOK_URL
+                - message: |-
+                    New Gx-iOS-$RELEASE_REGION build is ready in appcenter by $USER_NAME ($USER_ID)
+                    Here's the release note for SG or HK:
+                    $RELEASE_NOTE
+                - from_username: '|#$BITRISE_GIT_HASH|$BITRISE_TRIGGERED_WORKFLOW_TITLE|#$BITRISE_BUILD_NUMBER'
+    deployGXLocalHK:
+        before_run:
+        - _checkIfParentDirectoryHasGlobeX
+        - _inputJiraTicketNumber
+        - _grepLatestVersionNumber
+        - _applyLastVersion
+        - getGitLog
+        - _setupEnvSetting
+        - fetchVersion
+        - _fetchGXMobileJson
+        steps:
+        - script:
+            is_skippable: true
+            title: Run "run-pipeline.py" in GlobeX folder to generate an ipa
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    git checkout -b feature/$RELEASE_TICKET_NUMBER
+                    echo "remove Earlier build dir"
+                    rm -rf "b"
+                    ./bootstrap.sh -f
+                    if [ $? -ne 0 ]; then
+                        echo "Failure! An error occurs when pulling dependencies"
+                        exit 1
+                    fi
+                    ./scripts/run-pipeline.py --mobilex-certs-password ${CERT_PASSWORD} --entities HK --skip-tests --flow Release
+                    if [ $? -ne 0 ]; then
+                        echo "Failure! An error occurs when xcodebuild"
+                        exit 1
+                    fi
+        - script:
+            is_skippable: true
+            title: Upload the ipa just generated to Appcenter
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    APPCENTER_INFO=$(appcenter distribute release --app WxOrg/GlobeX-local-build --file ./b/HongKong/HK/pre-alpha-cert/HongKong-shielded.ipa -g Collaborators --release-notes "$RELEASE_NOTE")
+                    envman add --key APPCENTER_INFO --value $APPCENTER_INFO
+        - slack:
+            is_skippable: true
+            inputs:
+                - webhook_url: $SLACK_TESTER_CHANNEL_WEBHOOK_URL
+                - message: |-
+                    $APPCENTER_INFO
+                    New Gx-iOS-HK build is ready in appcenter by $USER_NAME ($USER_ID)
+                    Here's the release note for HK:
+                    $RELEASE_NOTE_MESSAGE
+                - from_username: '|#$BITRISE_GIT_HASH|$BITRISE_TRIGGERED_WORKFLOW_TITLE|#$BITRISE_BUILD_NUMBER'
+    deployGXLocalSG:
+        before_run:
+        - _checkIfParentDirectoryHasGlobeX
+        - _inputJiraTicketNumber
+        - _grepLatestVersionNumber
+        - _applyLastVersion
+        - getGitLog
+        - _setupEnvSetting
+        - fetchVersion
+        - _fetchGXMobileJson
+        steps:
+        - script:
+            is_skippable: true
+            title: Run "run-pipeline.py" in GlobeX folder to generate an ipa
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    git checkout -b feature/$RELEASE_TICKET_NUMBER
+                    echo "remove Earlier build dir"
+                    rm -rf "b"
+                    ./bootstrap.sh -f
+                    if [ $? -ne 0 ]; then
+                        echo "Failure! An error occurs when pulling dependencies"
+                        exit 1
+                    fi
+                    ./scripts/run-pipeline.py --mobilex-certs-password ${CERT_PASSWORD} --entities SG --skip-tests --flow Develop
+                    if [ $? -ne 0 ]; then
+                        echo "Failure! An error occurs when xcodebuild"
+                        exit 1
+                    fi
+        - script:
+            is_skippable: true
+            title: Upload the ipa just generated to Appcenter
+            inputs:
+                - content: |-
+                    #!/bin/bash
+                    cd ../mobilebanking-global-ios
+                    appcenter distribute release --app WxOrg/GlobeX-SG-local-build --file ./b/Singapore/SG/develop/Singapore-shielded.ipa -g Collaborators --release-notes "$RELEASE_NOTE"
+        - slack:
+            is_skippable: true
+            inputs:
+                - webhook_url: $SLACK_TESTER_CHANNEL_WEBHOOK_URL
+                - message: |-
+                    $APPCENTER_INFO
+                    New Gx-iOS-SG build is ready in appcenter by $USER_NAME ($USER_ID)
+                    Here's the release note for SG :
+                    $RELEASE_NOTE_MESSAGE
+                - from_username: '|#$BITRISE_GIT_HASH|$BITRISE_TRIGGERED_WORKFLOW_TITLE|#$BITRISE_BUILD_NUMBER'
+    genChangeLog:
+        steps:
+        - script:
+            title: Generate change log
+            inputs:
+                - content: |-
+                    printf "\nStep 1. Please enter two version codes that you want to find the change log in between\n"
+                    read -p "First version code (the smaller one e.g. 1.5.48): " firstVersionVar
+                    read -p "Second version code (the higher one e.g. 1.5.74): " secondVersionVar
+
+                    if [ $(git tag -l "v$firstVersionVar") ] && [ $(git tag -l "v$secondVersionVar") ]; then
+                        gitLog=`git log --branches=develop --grep="Merge pull request #" --pretty=oneline v$firstVersionVar...v$secondVersionVar | grep -Eio "(?:WXMA)(.*)"`
+                        if [ -z "$gitLog" ]; then 
+                            echo "No PR is merged between $firstVersionVar & $secondVersionVar! So no change log can be displayed"
+                        else
+                            refinedGitLog=`echo ${gitLog//'\n'/$'\n'}`
+                            echo $refinedGitLog
+                        fi
+                    else
+                        if [ !$(git tag -l "v$firstVersionVar") ]; then
+                            echo "Failure! v$firstVersionVar does not exist"
+                        fi
+                        if [ !$(git tag -l "v$secondVersionVar") ]; then
+                            echo "Failure! v$secondVersionVar does not exist"
+                        fi
+                    fi
+    releaseHotfixAndDeployHK:
+        before_run: 
+        - uploadHotfixBranchToNexus
+        - deployGXLocalHK
+        after_run:
+        - _send-notifications
+    releaseHotfixAndDeploySG:
+        before_run: 
+        - uploadHotfixBranchToNexus
+        - deployGXLocalSG
+        after_run:
+        - _send-notifications
+    releaseAndDeploySG:
+        before_run: 
+        - uploadNexus
+        - deployGXLocalSG
+        after_run:
+        - _send-notifications
+    fetchVersion: 
+        steps:
+        - script:
+            title: "Test Script"
+            inputs:
+                - content: |-
+                    PROPERTY_FILE=~/.gradle/gradle.properties
+                    
+                    function getProperty {
+                        PROP_KEY=$1
+                        PROP_VALUE=`cat $PROPERTY_FILE | grep "$PROP_KEY" | cut -d'=' -f2`
+                        echo $PROP_VALUE
+                    }
+
+                    echo "# Reading property from $PROPERTY_FILE"
+                    USER=$(getProperty "nexusUser")
+                    PW=$(getProperty "nexusPassword")
+                    http_response="404"
+                    function fetchVersion {
+                        http_response=$(curl -u "$USER:$PW" -s -o response.txt -w "%{http_code}" https://nexus-digital.systems.uk.hsbc:8081/nexus/content/repositories/releases-digital/com/hsbc/mobilebanking/ios/internal/tagskitten/$( echo $RELEASE_VERSION_CODE | cut -d '+' -f 1 )/TagsKitten-$RELEASE_VERSION_CODE.tar.gz.sha256)
+                        if [ $http_response != "200" ] ; then
+                            # handle error
+                            echo "unable to fetch" $RELEASE_VERSION_CODE
+                        else    
+                            rm response.txt
+                            echo $RELEASE_VERSION_CODE "is ready"
+                        fi
+                    }
+
+                    while [ $http_response == "404" ]; do
+                        fetchVersion
+                        sleep 10
+                    done
+    _inputJiraTicketNumber: 
+        steps:
+        - script:
+            inputs:
+                - content: |-
+                    #   should fetch the laster PR message and grep the WXMA-XXXX instead of manual input
+                    read -p "Jira Ticket Number (e.g. WXMA-XXXXX): " releaseTicketNumber
+                    envman add --key RELEASE_TICKET_NUMBER --value $releaseTicketNumber
+    _applyLastVersion: 
+        steps:
+        - script:
+            inputs:
+             - content: |-
+                echo "LATEST_VERSION_NUMBER" $LATEST_VERSION_NUMBER
+                envman add --key RELEASE_VERSION_CODE --value $LATEST_VERSION_NUMBER
+    _fetchGXMobileJson:
+        before_run: 
+        
+        steps:
+        - script:
+            title: "FetchScript"
+            inputs:
+             - content: |-
+                if [ -z "$(which node)" ]; then
+                    echo "node is missing check out https://alm-github.systems.uk.hsbc/mobile/wealthx-foundation/wiki/How-to-setup-use-bitrise#troubleshooting"
+                    exit -1
+                fi
+                #!/usr/bin/env bash
+                cd ../mobilebanking-global-ios
+
+                previousTagsKittenVersion=$(node <<EOF
+                var data = require('./mobile-ci.json');
+                var ori = data
+                var json = data['depends']['ios'].map( maap => { 
+                    if (maap.group == "tagskitten") {
+                        console.log(maap.version);
+                        return;
+                    }
+                })
+                EOF)
+
+                echo "PREVIOUS_STOCKTRADE_VERSION: "$previousTagsKittenVersion
+                envman add --key PREVIOUS_STOCKTRADE_VERSION --value $previousTagsKittenVersion
+
+                node > output.json <<EOF
+                var data = require('./mobile-ci.json');
+                var ori = data
+                var json = data['depends']['ios'].map( maap => { 
+                    if (maap.group == "tagskitten") {
+                        maap.version = "$RELEASE_VERSION_CODE"
+                    }
+                    return maap
+                })
+
+                ori['depends']['ios'] = json
+                console.log(JSON.stringify(ori, null, 4));
+
+                EOF
+                if [ -z output.json ]; then
+                    exit -1
+                fi
+                if [ -n output.json ]; then
+                    mv output.json ./mobile-ci.json
+                fi
+    resetGXGitHEAD:
+        before_run:
+        - _checkIfParentDirectoryHasGlobeX
+        steps:
+        
+        - script:
+            is_skippable: true
+            title: "Reset GX Git HEAD"
+            inputs:
+             - content: |-
+                #!/usr/bin/env bash
+                cd ../mobilebanking-global-ios
+                git checkout develop
+                git stash
+                git gc --prune=now
+                git remote prune origin
+                git fetch origin
+                git reset --hard origin/develop
+                git pull
+    deploySTMA:
+        steps:
+        - script:
+            title: "deplay to stma"
+            inputs:
+            - content: |-
+                rm -rf build
+                if [ ! -d "/build/" ]; then
+                    mkdir build
+                fi
+                xcodebuild -project ./TagsKitten.xcodeproj -scheme TagsKitten ONLY_ACTIVE_ARCH=NO GCC_TREAT_WARNINGS_AS_ERRORS=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=NO EXCLUDED_ARCHS=arm64 -derivedDataPath build/DerivedData -configuration Debug -sdk iphonesimulator build
+                xcodebuild -project ./TagsKitten.xcodeproj -scheme TagsKitten ONLY_ACTIVE_ARCH=NO -derivedDataPath ./build/DerivedData -configuration Debug -sdk iphoneos build
+                xcodebuild -create-xcframework -framework ./build/DerivedData/Build/Products/Debug-iphoneos/TagsKitten.framework -framework ./build/DerivedData/Build/Products/Debug-iphonesimulator/TagsKitten.framework -output ./build/TagsKitten.xcframework
+        after_run:
+        - copyFramworkToSTMA
+    copyFramworkToSTMA:
+        steps:
+        - script:
+            title: "copy Framwork To STMA"
+            inputs:
+            - content: |-
+                cp -r ./build/DerivedData/Build/Products/Debug-iphonesimulator/TagsKitten.framework ~/STMA-iOS/dependencies/Debug/
+                cp -r ./build/TagsKitten.xcframework ~/STMA-iOS/dependencies/Debug/
+    updateTagsKittenVersion:
+        before_run:
+        - _inputJiraTicketNumber
+        - _checkIfParentDirectoryHasGlobeX
+        - _getUserInputPRVersionCode
+        - _setupEnvSetting
+        - fetchVersion
+        - _resetGXGitHEAD
+        - _fetchGXMobileJson
+        steps:
+        - script:
+            title: run script to update commit
+            inputs:
+                - content: |-
+                      cd ../mobilebanking-global-ios
+                      ./bootstrap.sh -f
+                      git checkout -b feature/$RELEASE_TICKET_NUMBER
+                      git add ./mobile-ci.json
+                      git add ./mobile-ci.lock
+                      git commit -m 'Bumped Stock Trade Version'
+                      git push --set-upstream origin feature/$RELEASE_TICKET_NUMBER
+                      echo 'Pushed' $RELEASE_VERSION_CODE to GX
+        after_run:
+        - _raisePullRequest
+        - _raiseMRMPullRequest
+    _raisePullRequest:
+        steps:
+        - script:
+            title: Raise Pull Request
+            inputs:
+                - content: |-
+                    cd ../mobilebanking-global-ios
+                    # gh auth login --hostname alm-github.systems.uk.hsbc --with-token $GITHUB_API_TOKEN
+                    git checkout develop
+                    prLink=$(gh pr create --label "mergebot" --title "$RELEASE_TICKET_NUMBER Bump WX Version" --body "<h3><p> bugfix/$RELEASE_TICKET_NUMBER Bump up tagskitten version</p></h3><p></p><p><a href=https://jira-digital.systems.uk.hsbc/jira/browse/$RELEASE_TICKET_NUMBER>$RELEASE_TICKET_NUMBER</a></p><p></p><h3><p>What's Changed?</p></h3><p></p><ul><p><li>Upgrade TagsKitten framework version</li></p><p><li><a href=https://alm-github.systems.uk.hsbc/mobile/tags-kitten-ios-lib/compare/v$PREVIOUS_STOCKTRADE_VERSION...v$RELEASE_VERSION_CODE>https://alm-github.systems.uk.hsbc/mobile/tags-kitten-ios-lib/compare/v$PREVIOUS_STOCKTRADE_VERSION...v$RELEASE_VERSION_CODE</a></li></p></ul><p></p><h2><p>Conditional builds</p></h2><p></p><p>As described in the [Continuous Integration](docs/ContinuousIntegration.md) page, you can use the user defined parameters to filter the conditions in your build. Please use them wisely.</p><p></p><p>**Please make sure you've read the [contributing](CONTRIBUTING.md) guidelines before raising the PR** </p>" --base develop --head feature/$RELEASE_TICKET_NUMBER)
+                    if [ -z $prLink ]; then
+                        echo "unable to create PR"
+                        exit -1
+                    fi
+                    envman add --key PR_LINK --value $prLink
+                    echo Raise Pull Request to GX
+        after_run:
+        - _send-pr-creation-notifications
+    _raiseMRMPullRequest:
+        before_run:
+        - _changeToReleaseBranch
+        - _fetchGXMobileJson
+        steps:
+        - script:
+            title: Raise MRM Pull Request
+            inputs:
+                - content: |-
+                    if [ -z $MRM_TICKET_NUMBER ]; then
+                        echo "NO MRM TICKET"
+                        exit 0
+                    fi
+                    cd ../mobilebanking-global-ios
+                    git checkout release/$MRM_RELEASE_GX_VERSION
+                    git checkout hotfix/MRM-$MRM_TICKET_NUMBER
+                    git add ./mobile-ci.json
+                    git add ./mobile-ci.lock
+                    git commit -m 'Bumped Stock Trade Version'
+                    git push --set-upstream origin hotfix/MRM-$MRM_TICKET_NUMBER
+
+                    echo 'Pushed' MRM-$MRM_TICKET_NUMBER to GX
+
+                    prLink=$(gh pr create --label "mergebot-critical" --title "MRM-$MRM_TICKET_NUMBER Bump WX Version" --body "<h3><p> hotfix/MRM-$MRM_TICKET_NUMBER Bump up tagskitten version</p></h3><p></p><p><a href=https://jira-digital.systems.uk.hsbc/jira/browse/MRM-$MRM_TICKET_NUMBER>MRM-$MRM_TICKET_NUMBER</a></p><p></p><h3>What's Changed?</h3><p></p><ul><p><li>Upgrade TagsKitten framework version</li></p><p><li><a href=https://alm-github.systems.uk.hsbc/mobile/tags-kitten-ios-lib/compare/v$PREVIOUS_STOCKTRADE_VERSION...v$RELEASE_VERSION_CODE>https://alm-github.systems.uk.hsbc/mobile/tags-kitten-ios-lib/compare/v$PREVIOUS_STOCKTRADE_VERSION...v$RELEASE_VERSION_CODE</a></li></li></p><p><li>Cherry pick from <a href="$PR_LINK">$PR_LINK</a></li></p></ul><p></p><h2><p>Conditional builds</p></h2><p></p><p>As described in the [Continuous Integration](docs/ContinuousIntegration.md) page, you can use the user defined parameters to filter the conditions in your build. Please use them wisely.</p><p></p><p>**Please make sure you've read the [contributing](CONTRIBUTING.md) guidelines before raising the PR** </p>" --base release/$MRM_RELEASE_GX_VERSION --head hotfix/MRM-$MRM_TICKET_NUMBER)
+                    envman add --key PR_LINK --value $prLink
+                    echo Raise MRM Pull Request to GX
+
+        after_run:
+        - _send-pr-creation-notifications
+    _changeToReleaseBranch:
+        steps:
+        - script:
+            title: Change To Release Branch
+            inputs:
+                - content: |-
+                    if [ -z $MRM_TICKET_NUMBER ]; then
+                        echo "NO MRM TICKET"
+                        exit 0
+                    fi
+                    cd ../mobilebanking-global-ios
+                    # gh auth login --hostname alm-github.systems.uk.hsbc --with-token $GITHUB_API_TOKEN
+
+                    git checkout release/v$MRM_RELEASE_GX_VERSION
+                    git checkout -b hotfix/MRM-$MRM_TICKET_NUMBER
+    _resetGXGitHEAD:
+        before_run:
+        - _checkIfParentDirectoryHasGlobeX
+        steps:
+        - script:
+            is_skippable: true
+            title: "Reset GX Git HEAD"
+            inputs:
+             - content: |-
+                #!/usr/bin/env bash
+                cd ../mobilebanking-global-ios
+                git checkout develop
+                git stash
+                git remote prune origin
+                git gc --prune=now
+                git fetch origin
+                git reset --hard origin/develop
+                git pull

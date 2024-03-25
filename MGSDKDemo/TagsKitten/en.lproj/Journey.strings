@@ -1,0 +1,10 @@
+/*
+ Copyright © 2019 HSBC. All rights reserved.
+ */
+"mobile_standards_title" = "Mobile Standards (RJE)";
+"mobile_standards_options" = "Mobile Standards (RJE)";
+"open_banking_title" = "Open Banking (RJE)";
+"welcome_title" = "Welcome (RJE)";
+"welcome_msg" = "Welcome to the Reference Journey!\n\nThis library is maintained by the Mobile Engineering Advocacy Group. Have a look around using this app to learn about best practices and the community. Feel free to also explore this app's source code to learn more!(RJE)";
+"welcome_mobile_standards" = "Mobile Standards (RJE)";
+"welcome_open_banking" = "Open Banking (RJE)";
