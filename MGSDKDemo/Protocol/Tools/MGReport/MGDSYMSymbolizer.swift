@@ -1,13 +1,14 @@
-////
-////  MGDSYMSymbolizer.swift
-////  MGSDK
-////
-////  Created by Nicky Y M LIU_SP on 2022/4/19.
-////  Copyright © 2022 Nicky Y M LIU_SP. All rights reserved.
-////
 //
+//  MGDSYMSymbolizer.swift
+//  MGSDK
+//
+//  Created by Nicky Y M LIU_SP on 2022/4/19.
+//  Copyright © 2022 Nicky Y M LIU_SP. All rights reserved.
+//
+
 //import Foundation
-//
+//import Cocoa //  this mac platform
+
 //class MGDSYMSymbolizer: MGSymbolizer
 //{
 //    enum Source {

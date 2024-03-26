@@ -15,7 +15,7 @@ public extension UIView {
     var bottom: CGFloat {
         get {
             return self.frame.origin.y + self.frame.size.height
-        }set {
+        } set {
             var newframe = self.frame;
             newframe.origin.y = newValue - self.frame.size.height;
             self.frame = newframe;
@@ -26,7 +26,7 @@ public extension UIView {
     var top: CGFloat {
         get {
             return self.frame.origin.y
-        }set {
+        } set {
             var newframe = self.frame;
             newframe.origin.y = newValue
             self.frame = newframe;
@@ -37,7 +37,7 @@ public extension UIView {
     var left: CGFloat {
         get {
             return self.frame.origin.x
-        }set {
+        } set {
             var newframe = self.frame;
             newframe.origin.x = newValue
             self.frame = newframe;
@@ -49,7 +49,7 @@ public extension UIView {
     var right: CGFloat! {
         get {
             return self.frame.origin.x + self.frame.size.width
-        }set {
+        } set {
             var newframe = self.frame;
             newframe.origin.x = newValue - self.frame.size.width
             self.frame = newframe;
@@ -183,55 +183,57 @@ public extension UIView {
     }
     
     @IBInspectable var borderWidth: CGFloat {
-        get{
+        get {
             return self.layer.borderWidth
         } set {
             self.layer.borderWidth = newValue
         }
     }
     
-    @IBInspectable var borderColor: UIColor {
-        get{
-            return UIColor(cgColor: self.layer.borderColor!)
-        }set {
-            self.layer.borderColor = newValue.cgColor
+    @IBInspectable var borderColor: UIColor? {
+        get {
+            if let borderColor = self.layer.borderColor {
+                return UIColor(cgColor: borderColor)
+            }
+            return nil
+        } set {
+            self.layer.borderColor = newValue?.cgColor
         }
     }
     
     @IBInspectable var shadowOffset: CGSize {
-        get{
+        get {
             return self.layer.shadowOffset
         } set {
             self.layer.shadowOffset = newValue
         }
     }
     
-    @IBInspectable var shadowColor: UIColor {
-        get{
-            return UIColor(cgColor: self.layer.shadowColor!)
+    @IBInspectable var shadowColor: UIColor? {
+        get {
+            if let shadowColor = self.layer.shadowColor {
+                return UIColor(cgColor: shadowColor)
+            }
+            return nil
         } set {
-            self.layer.shadowColor = newValue.cgColor
+            self.layer.shadowColor = newValue?.cgColor
         }
     }
     
     @IBInspectable var shadowRadius: CGFloat {
-        get{
+        get {
             return self.layer.shadowRadius
-        }set {
+        } set {
             self.layer.shadowRadius = newValue
         }
     }
     @IBInspectable var shadowOpacity: Float {
-        get{
+        get {
             return self.layer.shadowOpacity
-        }set {
+        } set {
             self.layer.shadowOpacity = newValue
         }
     }
-    
-//    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-//        super.traitCollectionDidChange(previousTraitCollection)
-//    }
 }
 
 extension UIView {

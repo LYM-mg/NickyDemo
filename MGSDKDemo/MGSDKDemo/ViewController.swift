@@ -82,7 +82,20 @@ class ViewController: BaseViewController, MGParticleAble {
         label.frame =  CGRect(x: 20, y: 450, width: 300, height: 200)
         label.linkTextColor = UIColor.red
         label.setTextWithLinkAttribute(text: "谷歌搜索好用http://www.google.com搜索用什么https://www.baidu.com百度一下你知道")
-//        self.view.addSubview(label)
+        label.isUserInteractionEnabled = true
+        label.addGestureRecognizer(UITapGestureRecognizer.init(actionBlock: { [weak self] _ in
+            self?.show(NickyViewController(), sender: nil)
+        }))
+        self.view.addSubview(label)
+        
+        let btn = BaseButton()
+        btn.backgroundColor = UIColor.orange
+        btn.frame =  CGRect(x: 20, y: label.bottom + 20, width: 300, height: 200)
+        btn.setTitle("测试控制器", for: .normal)
+        btn.addGestureRecognizer(UITapGestureRecognizer.init(actionBlock: { [weak self] _ in
+            self?.show(NickyViewController(), sender: nil)
+        }))
+        self.view.addSubview(btn)
         
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.add, target: self, action: #selector(self.rightClick))
         self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.search, target: self, action: #selector(self.leftClick))
