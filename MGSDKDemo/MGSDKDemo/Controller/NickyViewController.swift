@@ -58,7 +58,7 @@ class NickyViewController: UIViewController {
     }
     
     func addBtn() {
-        let btn0 = BaseButton()
+        let btn0 = UIButton()
         btn0.setTitle("Edit Scroll", for: .normal)
         btn0.layer.borderColor = MGColor.TradingIncColor.cgColor
         btn0.layer.borderWidth = 1
@@ -66,7 +66,7 @@ class NickyViewController: UIViewController {
         btn0.layer.masksToBounds = true
         containerStackView.addArrangedSubview(btn0)
         
-        let btn1 = BaseButton()
+        let btn1 = UIButton()
         btn1.setTitle("Edit Scroll", for: .normal)
         btn1.layer.borderColor = MGColor.ButtonBackground13.cgColor
         btn1.layer.borderWidth = 1
@@ -74,7 +74,7 @@ class NickyViewController: UIViewController {
         btn1.layer.masksToBounds = true
         containerStackView.addArrangedSubview(btn1)
         
-        let btn2 = BaseButton()
+        let btn2 = UIButton()
         btn2.setTitle("Edit Scroll", for: .normal)
         btn2.layer.borderColor = MGColor.BannerBackground.cgColor
         btn2.layer.borderWidth = 1
@@ -82,7 +82,7 @@ class NickyViewController: UIViewController {
         btn2.layer.masksToBounds = true
         containerStackView.addArrangedSubview(btn2)
         
-        let btn3 = BaseButton()
+        let btn3 = UIButton()
         btn3.setTitle("Edit Scroll", for: .normal)
         btn3.layer.borderColor = MGColor.BannerBackground.cgColor
         btn3.layer.borderWidth = 1
@@ -91,7 +91,7 @@ class NickyViewController: UIViewController {
         btn3.setBackgroundColor(MGColor.Chart2, for: .normal)
         containerStackView.addArrangedSubview(btn3)
         
-        let btn4 = BaseButton()
+        let btn4 = UIButton()
         btn4.setTitle("Edit Scroll", for: .normal)
         btn4.layer.borderColor = MGColor.BannerBackground.cgColor
         btn4.layer.borderWidth = 1

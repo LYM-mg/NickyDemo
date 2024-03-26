@@ -8,43 +8,24 @@
 
 import UIKit
 
-open class BaseView: UIView {
-    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            var `self` = self
-            if let borderColor = lym.borderColor,
-               lym.borderWidth > 0.0 {
-                self.lym.borderColor = borderColor
-            }
-            
-            if let shadowColor = lym.shadowColor {
-                self.lym.shadowColor = shadowColor
-            }
-        }
-    }
-}
+private var traitCollectionDidChangeToken: Int = 0
 
-open class BaseLabel: UILabel {
-    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            var `self` = self
-            if let borderColor = lym.borderColor,
-               lym.borderWidth > 0.0 {
-                self.lym.borderColor = borderColor
-            }
-            
-            if let shadowColor = lym.shadowColor {
-                self.lym.shadowColor = shadowColor
-            }
-        }
-    }
-}
-
-open class BaseButton: UIButton {
-    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
+public extension UIView {
+    static let swizzleTraitCollectionDidChange: Void = {
+        let originalSelector = #selector(traitCollectionDidChange(_:))
+        let swizzledSelector = #selector(swizzledTraitCollectionDidChange(_:))
+        
+        guard
+            let originalMethod = class_getInstanceMethod(UIView.self, originalSelector),
+            let swizzledMethod = class_getInstanceMethod(UIView.self, swizzledSelector)
+        else { return }
+        
+        method_exchangeImplementations(originalMethod, swizzledMethod)
+    }()
+    
+    @objc private func swizzledTraitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        // Calling the original traitCollectionDidChange method
+        swizzledTraitCollectionDidChange(previousTraitCollection)
         if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
             var `self` = self
             if let borderColor = lym.borderColor,
