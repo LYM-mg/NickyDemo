@@ -72,7 +72,13 @@ class ViewController: BaseViewController, MGParticleAble {
         ideaTextView.text = "谷歌搜索好用 http://www.google.com 搜索用什么 百度联系方式：13750525922一下你知道(0753)3453555，收货地址广东省广州市番禺区大石礼村大市街二巷一号，我就测试一下啊，广东省兴宁市罗浮镇。好喽就这样，测试一下一下"
         ideaTextView.tintColor = .white
         self.view.addSubview(ideaTextView)
-//        ideaTextView.te
+        // 创建你的自定义键盘
+        let bottom = (UIApplication.shared.windows.filter { $0.isKeyWindow }.first?.safeAreaInsets.bottom ?? 0)
+        let customKeyboard = CustomKeyboardView(frame: CGRect(x: 0, y: 0, width: view.frame.size.width, height: 225+bottom))
+        customKeyboard.keyboardInputKeyDelegate = ideaTextView
+        
+        // 将自定义键盘设置为 UITextView 的输入视图
+        ideaTextView.inputView = customKeyboard
         
         
         
@@ -88,9 +94,9 @@ class ViewController: BaseViewController, MGParticleAble {
         }))
         self.view.addSubview(label)
         
-        let btn = BaseButton()
+        let btn = UIButton()
         btn.backgroundColor = UIColor.orange
-        btn.frame =  CGRect(x: 20, y: label.bottom + 20, width: 300, height: 200)
+        btn.frame =  CGRect(x: 20, y: label.bottom + 20, width: 300, height: 30)
         btn.setTitle("测试控制器", for: .normal)
         btn.addGestureRecognizer(UITapGestureRecognizer.init(actionBlock: { [weak self] _ in
             self?.show(NickyViewController(), sender: nil)
@@ -99,6 +105,10 @@ class ViewController: BaseViewController, MGParticleAble {
         
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.add, target: self, action: #selector(self.rightClick))
         self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.search, target: self, action: #selector(self.leftClick))
+        
+        let customKeyboard1 = CustomNumberKeyboard(frame: CGRect(x: 0, y: btn.bottom+20, width: view.frame.size.width, height: 200))
+        customKeyboard1.backgroundColor = .red
+        self.view.addSubview(customKeyboard1)
     }
 
     deinit {
@@ -262,6 +272,19 @@ extension ViewController: UITextViewDelegate {
     }
 }
 
+extension UIViewController: CustomKeyboardInputDelegate {
+    func didPressKeyboardInputKey(didTapKey key: CustomKeyboardInputKey) {
+        switch key {
+        case .keyDelete:
+            break
+        case .keyClear:
+            break
+        case .key(let title):
+            print(title)
+        }
+    }
+}
+
 public protocol MGRunProtocol {
     var speed: Float { get set }
     func run()
@@ -288,3 +311,4 @@ public protocol MGSportProtocol: MGRunProtocol {
 //
 //    }
 //}
+

@@ -216,4 +216,26 @@ class MGTextView: UITextView {
 
 }
 
-
+extension MGTextView: CustomKeyboardInputDelegate {
+    func didPressKeyboardInputKey(didTapKey key: CustomKeyboardInputKey) {
+        switch key {
+        case .keyDelete:
+            if let text = text, !text.isEmpty {
+                let range = NSRange(location: text.count - 1, length: 1)
+                guard delegate?.textView?(self, shouldChangeTextIn: range, replacementText: "") ?? true else {
+                    return
+                }
+                self.text?.removeLast()
+            }
+        case .keyClear:
+            text = nil
+        case .key(let title):
+            print(title)
+            let range = NSRange(location: self.text?.count ?? 0, length: 0)
+            guard delegate?.textView?(self, shouldChangeTextIn: range, replacementText: title) ?? true else {
+                return
+            }
+            insertText(title)
+        }
+    }
+}

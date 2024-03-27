@@ -129,6 +129,13 @@
 		85409AB42BB2B73C00329093 /* MGThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AB32BB2B73C00329093 /* MGThemeManager.swift */; };
 		85409AB72BB2B98100329093 /* UIGestureRecognizer+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AB62BB2B98100329093 /* UIGestureRecognizer+Extension.swift */; };
 		85409ABA2BB2BB8600329093 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85409AB92BB2BB8600329093 /* Colors.xcassets */; };
+		85409ABD2BB3008000329093 /* CustomNumberKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409ABC2BB3008000329093 /* CustomNumberKeyboard.swift */; };
+		85409ABF2BB3AA8900329093 /* CustomLetterKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409ABE2BB3AA8900329093 /* CustomLetterKeyboard.swift */; };
+		85409AC12BB3AAC000329093 /* CustomKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC02BB3AAC000329093 /* CustomKeyboardView.swift */; };
+		85409AC32BB3C9EB00329093 /* CustomKeyboardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC22BB3C9EB00329093 /* CustomKeyboardButton.swift */; };
+		85409AC52BB3E08800329093 /* CustomKeyboardType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC42BB3E08800329093 /* CustomKeyboardType.swift */; };
+		85409AC72BB3EB6A00329093 /* CustomKeyboardActionKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC62BB3EB6A00329093 /* CustomKeyboardActionKey.swift */; };
+		85409AC92BB3EB7C00329093 /* CustomKeyboardInputKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -332,6 +339,13 @@
 		85409AB32BB2B73C00329093 /* MGThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGThemeManager.swift; sourceTree = "<group>"; };
 		85409AB62BB2B98100329093 /* UIGestureRecognizer+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIGestureRecognizer+Extension.swift"; sourceTree = "<group>"; };
 		85409AB92BB2BB8600329093 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
+		85409ABC2BB3008000329093 /* CustomNumberKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNumberKeyboard.swift; sourceTree = "<group>"; };
+		85409ABE2BB3AA8900329093 /* CustomLetterKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomLetterKeyboard.swift; sourceTree = "<group>"; };
+		85409AC02BB3AAC000329093 /* CustomKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardView.swift; sourceTree = "<group>"; };
+		85409AC22BB3C9EB00329093 /* CustomKeyboardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardButton.swift; sourceTree = "<group>"; };
+		85409AC42BB3E08800329093 /* CustomKeyboardType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardType.swift; sourceTree = "<group>"; };
+		85409AC62BB3EB6A00329093 /* CustomKeyboardActionKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardActionKey.swift; sourceTree = "<group>"; };
+		85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardInputKey.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -654,6 +668,7 @@
 		04FA656D2583681F00CEA908 /* MGSDKDemo */ = {
 			isa = PBXGroup;
 			children = (
+				85409ABB2BB3006400329093 /* CustomKeyboard */,
 				85409AB82BB2BB7C00329093 /* Resources */,
 				85409A5D2BB125FC00329093 /* EPStock */,
 				85409A632BB125FC00329093 /* Grid */,
@@ -832,6 +847,20 @@
 				04FA657C2583682000CEA908 /* Info.plist */,
 			);
 			name = Resources;
+			sourceTree = "<group>";
+		};
+		85409ABB2BB3006400329093 /* CustomKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				85409ABC2BB3008000329093 /* CustomNumberKeyboard.swift */,
+				85409ABE2BB3AA8900329093 /* CustomLetterKeyboard.swift */,
+				85409AC02BB3AAC000329093 /* CustomKeyboardView.swift */,
+				85409AC22BB3C9EB00329093 /* CustomKeyboardButton.swift */,
+				85409AC42BB3E08800329093 /* CustomKeyboardType.swift */,
+				85409AC62BB3EB6A00329093 /* CustomKeyboardActionKey.swift */,
+				85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */,
+			);
+			path = CustomKeyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1075,7 +1104,9 @@
 			files = (
 				85409A502BB1208A00329093 /* UIImage+Extension.swift in Sources */,
 				043031E9282283DD00704776 /* DragButtonView.swift in Sources */,
+				85409ABD2BB3008000329093 /* CustomNumberKeyboard.swift in Sources */,
 				85409A7E2BB125FC00329093 /* MGGridViewController.swift in Sources */,
+				85409ABF2BB3AA8900329093 /* CustomLetterKeyboard.swift in Sources */,
 				85409AAC2BB2AC5000329093 /* BaseView.swift in Sources */,
 				04A4910B2823C26600D1E1EC /* portfolio+Extension.swift in Sources */,
 				043031EB282283DD00704776 /* Logger+Extension.swift in Sources */,
@@ -1095,6 +1126,7 @@
 				04FA656F2583681F00CEA908 /* AppDelegate.swift in Sources */,
 				85409A8B2BB125FD00329093 /* EPTotalInformation.swift in Sources */,
 				04A4910F2823C51A00D1E1EC /* CollectionView.swift in Sources */,
+				85409AC72BB3EB6A00329093 /* CustomKeyboardActionKey.swift in Sources */,
 				85409A8E2BB125FD00329093 /* PortfolioRatioBarChartConstants.swift in Sources */,
 				043031E2282282E100704776 /* AnalyticsSampleMoudle.swift in Sources */,
 				85409A532BB1208A00329093 /* UINavigationController+Extensions.swift in Sources */,
@@ -1102,6 +1134,7 @@
 				85409AAE2BB2AEA600329093 /* NameSpaceWrapper.swift in Sources */,
 				043031E3282282E100704776 /* ConfigSampleMoudle.swift in Sources */,
 				043031EA282283DD00704776 /* Logger.swift in Sources */,
+				85409AC52BB3E08800329093 /* CustomKeyboardType.swift in Sources */,
 				85409A832BB125FD00329093 /* UICollectionGridViewController.swift in Sources */,
 				85409A5C2BB1210A00329093 /* NickyViewController.swift in Sources */,
 				04C4D99325AC62D20060E90B /* MGTabViewController.swift in Sources */,
@@ -1121,6 +1154,7 @@
 				85409AB72BB2B98100329093 /* UIGestureRecognizer+Extension.swift in Sources */,
 				04A491132823CA6800D1E1EC /* Holding.swift in Sources */,
 				04FA65712583681F00CEA908 /* SceneDelegate.swift in Sources */,
+				85409AC12BB3AAC000329093 /* CustomKeyboardView.swift in Sources */,
 				85409A552BB1208A00329093 /* Timer+Extension.swift in Sources */,
 				85409A7A2BB125FC00329093 /* EPStcokInfo.swift in Sources */,
 				85409A522BB1208A00329093 /* NSNumber+Extension.swift in Sources */,
@@ -1128,6 +1162,7 @@
 				04A4910D2823C42500D1E1EC /* PortfolioViewController.swift in Sources */,
 				85409A8A2BB125FD00329093 /* ProtfolioSectorAssetInfo.swift in Sources */,
 				85409A892BB125FD00329093 /* EPMarket.swift in Sources */,
+				85409AC92BB3EB7C00329093 /* CustomKeyboardInputKey.swift in Sources */,
 				04C4D98B25AC59140060E90B /* MGTableViewCell.swift in Sources */,
 				043031F02822853A00704776 /* UIDevice+Extension.swift in Sources */,
 				85409A8C2BB125FD00329093 /* PortfolioAssetInfoView.swift in Sources */,
@@ -1136,6 +1171,7 @@
 				043031E1282282E000704776 /* TagsManagerTools.swift in Sources */,
 				04E62C3725F76C2B00AF8EDC /* MGLable.swift in Sources */,
 				04A491062823C08600D1E1EC /* PortfolioCollectionViewLayout.swift in Sources */,
+				85409AC32BB3C9EB00329093 /* CustomKeyboardButton.swift in Sources */,
 				041980F125D3C9E0007762BD /* MGWebViewController.swift in Sources */,
 				04D80F7125BEA95D003E8CB7 /* MGCommonActivityIndicatorConfig.swift in Sources */,
 				04D66EC725C2691300A5FE2E /* SGGS.swift in Sources */,
