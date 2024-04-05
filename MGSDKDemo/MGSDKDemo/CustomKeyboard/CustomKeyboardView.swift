@@ -68,18 +68,26 @@ class CustomKeyboardView: UIView {
         view.spacing = 4
         return view
     }
-}
-
-extension CustomKeyboardView: CustomNumberKeyboardDelegate, CustomLetterKeyboardDelegate {
-    func switchToLetterKeyboard() {
+    
+    public func showLetterKeyboard() {
         numberKeyboard.isHidden = true
         letterKeyboard.keyCapsLock = false
         letterKeyboard.isHidden = false
     }
     
-    func switchToNumberKeyboard() {
+    public func showNumberKeyboard() {
         numberKeyboard.isHidden = false
         letterKeyboard.isHidden = true
+    }
+}
+
+extension CustomKeyboardView: CustomNumberKeyboardDelegate, CustomLetterKeyboardDelegate {
+    func switchToLetterKeyboard() {
+        showLetterKeyboard()
+    }
+    
+    func switchToNumberKeyboard() {
+        showNumberKeyboard()
     }
     
     func customKeyboard(didTapKey key: CustomKeyboardType, title: String) {

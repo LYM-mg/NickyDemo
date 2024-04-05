@@ -156,7 +156,7 @@ class CustomLetterKeyboard: UIView {
         fourTitles.forEach {
             let btn = creatButton(type: $0)
             fourStackView.addArrangedSubview(btn)
-            if $0 == .keyShief || $0 == .keyClear {
+            if $0 == .keyShief || $0 == .keyDelete {
                 if $0 == .keyShief { keyCapsLockBtn = btn }
                 btn.widthAnchor.constraint(equalTo: fourStackView.widthAnchor, multiplier: 0.15, constant: -2).isActive = true
             } else {
@@ -192,11 +192,20 @@ class CustomLetterKeyboard: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         if threeStackView.layoutMargins == .zero {
-            let offsetX = self.bounds.size.width / CGFloat(twoTitles.count) / 2.0
+            let offsetX = (self.bounds.size.width - 8) / CGFloat(twoTitles.count) / 2.0
             threeStackView.isLayoutMarginsRelativeArrangement = true
             threeStackView.layoutMargins = .init(top: 0, left: offsetX, bottom: 0, right: offsetX)
         }
     }
+//    override func layoutSubviews() {
+//        super.layoutSubviews()
+//        
+//        if threeStackView.layoutMargins == .zero {
+//            let offsetX = self.bounds.size.width / CGFloat(twoTitles.count) / 2.0
+//            threeStackView.isLayoutMarginsRelativeArrangement = true
+//            threeStackView.layoutMargins = .init(top: 0, left: offsetX, bottom: 0, right: offsetX)
+//        }
+//    }
     
     private func creatSatckView() -> UIStackView {
         let view = UIStackView()
