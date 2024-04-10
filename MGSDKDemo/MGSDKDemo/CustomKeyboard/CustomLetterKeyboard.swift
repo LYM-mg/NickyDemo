@@ -191,21 +191,10 @@ class CustomLetterKeyboard: UIView {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        if threeStackView.layoutMargins == .zero {
-            let offsetX = (self.bounds.size.width - 8) / CGFloat(twoTitles.count) / 2.0
-            threeStackView.isLayoutMarginsRelativeArrangement = true
-            threeStackView.layoutMargins = .init(top: 0, left: offsetX, bottom: 0, right: offsetX)
-        }
+        let offsetX = (self.bounds.size.width - 8) / CGFloat(twoTitles.count) / 2.0
+        threeStackView.isLayoutMarginsRelativeArrangement = true
+        threeStackView.layoutMargins = .init(top: 0, left: offsetX, bottom: 0, right: offsetX)
     }
-//    override func layoutSubviews() {
-//        super.layoutSubviews()
-//        
-//        if threeStackView.layoutMargins == .zero {
-//            let offsetX = self.bounds.size.width / CGFloat(twoTitles.count) / 2.0
-//            threeStackView.isLayoutMarginsRelativeArrangement = true
-//            threeStackView.layoutMargins = .init(top: 0, left: offsetX, bottom: 0, right: offsetX)
-//        }
-//    }
     
     private func creatSatckView() -> UIStackView {
         let view = UIStackView()
