@@ -87,6 +87,7 @@
 		04FA659D2583686900CEA908 /* MGSDK.h in Headers */ = {isa = PBXBuildFile; fileRef = 04FA659B2583686900CEA908 /* MGSDK.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		04FA65A02583686900CEA908 /* MGSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 04FA65992583686900CEA908 /* MGSDK.framework */; };
 		04FA65A12583686900CEA908 /* MGSDK.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 04FA65992583686900CEA908 /* MGSDK.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		85372EB72BDA3A5500A64650 /* MGDiffableDataViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85372EB62BDA3A5500A64650 /* MGDiffableDataViewController.swift */; };
 		85409A4D2BB1208A00329093 /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A422BB1208A00329093 /* UIViewController+Extensions.swift */; };
 		85409A4E2BB1208A00329093 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A432BB1208A00329093 /* UIButton+Extension.swift */; };
 		85409A4F2BB1208A00329093 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409A442BB1208A00329093 /* UIView+Extension.swift */; };
@@ -136,6 +137,8 @@
 		85409AC52BB3E08800329093 /* CustomKeyboardType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC42BB3E08800329093 /* CustomKeyboardType.swift */; };
 		85409AC72BB3EB6A00329093 /* CustomKeyboardActionKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC62BB3EB6A00329093 /* CustomKeyboardActionKey.swift */; };
 		85409AC92BB3EB7C00329093 /* CustomKeyboardInputKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */; };
+		85409ACC2BBF925D00329093 /* MGCustomKeyboardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409ACB2BBF925D00329093 /* MGCustomKeyboardButton.swift */; };
+		85409ACE2BBF927700329093 /* MGCustomKeyboardType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85409ACD2BBF927700329093 /* MGCustomKeyboardType.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -274,6 +277,7 @@
 		04FA659C2583686900CEA908 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		04FA65A62583692A00CEA908 /* MGPerson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGPerson.swift; sourceTree = "<group>"; };
 		04FA65A8258369A400CEA908 /* MGPeople.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGPeople.swift; sourceTree = "<group>"; };
+		85372EB62BDA3A5500A64650 /* MGDiffableDataViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGDiffableDataViewController.swift; sourceTree = "<group>"; };
 		85409A422BB1208A00329093 /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
 		85409A432BB1208A00329093 /* UIButton+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
 		85409A442BB1208A00329093 /* UIView+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
@@ -346,6 +350,8 @@
 		85409AC42BB3E08800329093 /* CustomKeyboardType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardType.swift; sourceTree = "<group>"; };
 		85409AC62BB3EB6A00329093 /* CustomKeyboardActionKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardActionKey.swift; sourceTree = "<group>"; };
 		85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardInputKey.swift; sourceTree = "<group>"; };
+		85409ACB2BBF925D00329093 /* MGCustomKeyboardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGCustomKeyboardButton.swift; sourceTree = "<group>"; };
+		85409ACD2BBF927700329093 /* MGCustomKeyboardType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGCustomKeyboardType.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -668,6 +674,7 @@
 		04FA656D2583681F00CEA908 /* MGSDKDemo */ = {
 			isa = PBXGroup;
 			children = (
+				85372EB52BDA39EF00A64650 /* NewDataSourece */,
 				85409ABB2BB3006400329093 /* CustomKeyboard */,
 				85409AB82BB2BB7C00329093 /* Resources */,
 				85409A5D2BB125FC00329093 /* EPStock */,
@@ -697,6 +704,14 @@
 				04FA659C2583686900CEA908 /* Info.plist */,
 			);
 			path = MGSDK;
+			sourceTree = "<group>";
+		};
+		85372EB52BDA39EF00A64650 /* NewDataSourece */ = {
+			isa = PBXGroup;
+			children = (
+				85372EB62BDA3A5500A64650 /* MGDiffableDataViewController.swift */,
+			);
+			path = NewDataSourece;
 			sourceTree = "<group>";
 		};
 		85409A412BB1208A00329093 /* Extension */ = {
@@ -852,6 +867,7 @@
 		85409ABB2BB3006400329093 /* CustomKeyboard */ = {
 			isa = PBXGroup;
 			children = (
+				85409ACA2BBF922E00329093 /* Senior */,
 				85409ABC2BB3008000329093 /* CustomNumberKeyboard.swift */,
 				85409ABE2BB3AA8900329093 /* CustomLetterKeyboard.swift */,
 				85409AC02BB3AAC000329093 /* CustomKeyboardView.swift */,
@@ -861,6 +877,15 @@
 				85409AC82BB3EB7C00329093 /* CustomKeyboardInputKey.swift */,
 			);
 			path = CustomKeyboard;
+			sourceTree = "<group>";
+		};
+		85409ACA2BBF922E00329093 /* Senior */ = {
+			isa = PBXGroup;
+			children = (
+				85409ACB2BBF925D00329093 /* MGCustomKeyboardButton.swift */,
+				85409ACD2BBF927700329093 /* MGCustomKeyboardType.swift */,
+			);
+			path = Senior;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1113,11 +1138,13 @@
 				85409A7F2BB125FC00329093 /* UICollectionGridViewLayout.swift in Sources */,
 				04E62C3525F759A600AF8EDC /* MGTextView.swift in Sources */,
 				85409A4D2BB1208A00329093 /* UIViewController+Extensions.swift in Sources */,
+				85409ACE2BBF927700329093 /* MGCustomKeyboardType.swift in Sources */,
 				85409A842BB125FD00329093 /* UIVIew+Extension.swift in Sources */,
 				04E253CE260DE38700C83646 /* MGScrollLabelView.swift in Sources */,
 				04C4D98E25AC59340060E90B /* MGRedView.swift in Sources */,
 				85409A8F2BB125FD00329093 /* PortfolioViewController1.swift in Sources */,
 				04E253D3260DE8DD00C83646 /* MGLabelViewController.swift in Sources */,
+				85409ACC2BBF925D00329093 /* MGCustomKeyboardButton.swift in Sources */,
 				85409AB02BB2AEFE00329093 /* UIView+MG.swift in Sources */,
 				85409A7B2BB125FC00329093 /* EPMainView.swift in Sources */,
 				04FA65732583681F00CEA908 /* ViewController.swift in Sources */,
@@ -1182,6 +1209,7 @@
 				85409A852BB125FD00329093 /* UIImage+Extensions.swift in Sources */,
 				85409A882BB125FD00329093 /* PortfolioRatioBarChart.swift in Sources */,
 				85409A862BB125FD00329093 /* Double+Extension.swift in Sources */,
+				85372EB72BDA3A5500A64650 /* MGDiffableDataViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

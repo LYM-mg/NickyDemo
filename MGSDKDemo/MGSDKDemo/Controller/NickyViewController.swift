@@ -59,11 +59,14 @@ class NickyViewController: UIViewController {
     
     func addBtn() {
         let btn0 = UIButton()
-        btn0.setTitle("Edit Scroll", for: .normal)
+        btn0.setTitle("New DataSource", for: .normal)
         btn0.layer.borderColor = MGColor.TradingIncColor.cgColor
         btn0.layer.borderWidth = 1
         btn0.layer.cornerRadius = 5
         btn0.layer.masksToBounds = true
+        btn0.addAction { btn in
+            self.navigationController?.pushViewController(MGDiffableDataViewController(), animated: true)
+        }
         containerStackView.addArrangedSubview(btn0)
         
         let btn1 = UIButton()
