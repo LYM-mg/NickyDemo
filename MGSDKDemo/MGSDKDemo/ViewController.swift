@@ -57,7 +57,6 @@ class ViewController: BaseViewController, MGParticleAble {
         
 //        self.view.addSubview(red)
         
-        
         ideaTextView.placeHolderTextColor = UIColor.red
         ideaTextView.placeHolderText = "1234567890"
         ideaTextView.delegate = self
@@ -65,7 +64,7 @@ class ViewController: BaseViewController, MGParticleAble {
         ideaTextView.isSelectable = true
 //        ideaTextView.dataDetectorTypes = [.address]
         ideaTextView.backgroundColor = UIColor.orange
-        ideaTextView.frame =  CGRect(x: 20, y: 200, width: 300, height: 200)
+        ideaTextView.frame =  CGRect(x: 20, y: 100, width: 300, height: 120)
         ideaTextView.mgDataDetectorTypes = [.all]
         ideaTextView.linkTextColor = UIColor.white
         ideaTextView.addressTextColor = .red
@@ -85,7 +84,7 @@ class ViewController: BaseViewController, MGParticleAble {
         let label = MGLable()
         label.numberOfLines = 0
         label.backgroundColor = UIColor.orange
-        label.frame =  CGRect(x: 20, y: 450, width: 300, height: 200)
+        label.frame =  CGRect(x: 20, y: ideaTextView.bottom + 20, width: 300, height: 100)
         label.linkTextColor = UIColor.red
         label.setTextWithLinkAttribute(text: "谷歌搜索好用http://www.google.com搜索用什么https://www.baidu.com百度一下你知道")
         label.isUserInteractionEnabled = true
