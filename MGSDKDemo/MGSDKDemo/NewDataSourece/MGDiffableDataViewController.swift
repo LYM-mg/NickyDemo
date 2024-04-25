@@ -38,6 +38,7 @@ class MGDiffableDataViewController: UIViewController {
         view.backgroundColor = .clear
         view.separatorStyle = .none
         view.delegate = self
+        view.sectionHeaderHeight = UITableView.automaticDimension
         view.setContentHuggingPriority(.init(1000), for: .vertical)
         view.register(DiffableDataTableViewCell.self, forCellReuseIdentifier: DiffableDataTableViewCell.description())
         return view
@@ -105,7 +106,21 @@ class MGDiffableDataViewController: UIViewController {
 
 
 extension MGDiffableDataViewController: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let headerView = UIView(frame: CGRect(x: 0, y: 0, width: tableView.bounds.width, height: 50))
+        headerView.backgroundColor = .lightGray
+        let label = UILabel(frame: headerView.bounds)
+        label.text = "Section \(section) Header"
+        label.textAlignment = .center
+        label.translatesAutoresizingMaskIntoConstraints = false
+        headerView.addSubview(label)
+        label.makeViewConstraints(toFitSuperView: headerView,edgeInsets: UIEdgeInsets(top: 10, left: 0, bottom: -10, right: 0))
+        return headerView
+    }
     
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        UITableView.automaticDimension
+    }
 }
 
 
